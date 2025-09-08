@@ -711,7 +711,9 @@
     <Compile Include="Areas\Payroll\controllers\EmployeeProfilesController.cs" />
     <Compile Include="Areas\Payroll\controllers\HousingLevyContributionsController.cs" />
     <Compile Include="Areas\Payroll\controllers\NSSFContributionsController.cs" />
+    <Compile Include="Areas\Payroll\controllers\PAYEPersonalReliefController.cs" />
     <Compile Include="Areas\Payroll\controllers\PAYESetupController.cs" />
+    <Compile Include="Areas\Payroll\controllers\PAYETaxBandsController.cs" />
     <Compile Include="Areas\Payroll\controllers\PayrollClosureController.cs" />
     <Compile Include="Areas\Payroll\controllers\PayrollEntriesController.cs" />
     <Compile Include="Areas\Payroll\controllers\SalaryCycleController.cs" />
@@ -725,7 +727,9 @@
     <Compile Include="Areas\Payroll\models\EmployeeProfile.cs" />
     <Compile Include="Areas\Payroll\models\HousingLevyContribution.cs" />
     <Compile Include="Areas\Payroll\models\NSSFContribution.cs" />
+    <Compile Include="Areas\Payroll\models\PAYEPersonalRelief.cs" />
     <Compile Include="Areas\Payroll\models\PAYESetup.cs" />
+    <Compile Include="Areas\Payroll\models\PAYETaxBand.cs" />
     <Compile Include="Areas\Payroll\models\PayrollClosure.cs" />
     <Compile Include="Areas\Payroll\models\PayrollEntry.cs" />
     <Compile Include="Areas\Payroll\models\SalaryCycle.cs" />
@@ -741,7 +745,9 @@
     <Compile Include="Areas\Payroll\services\EmployeeProfileService.cs" />
     <Compile Include="Areas\Payroll\services\HousingLevyContributionService.cs" />
     <Compile Include="Areas\Payroll\services\NSSFContributionService.cs" />
+    <Compile Include="Areas\Payroll\services\PAYEPersonalReliefService.cs" />
     <Compile Include="Areas\Payroll\services\PAYESetupService.cs" />
+    <Compile Include="Areas\Payroll\services\PAYETaxBandService.cs" />
     <Compile Include="Areas\Payroll\services\PayrollClosureService.cs" />
     <Compile Include="Areas\Payroll\services\PayrollEntryService.cs" />
     <Compile Include="Areas\Payroll\services\SalaryCycleService.cs" />
@@ -2209,7 +2215,9 @@
     <Folder Include="Areas\Payroll\Views\EmployeeProfiles\" />
     <Folder Include="Areas\Payroll\Views\HousingLevyContributions\" />
     <Folder Include="Areas\Payroll\Views\NSSFContributions\" />
+    <Folder Include="Areas\Payroll\Views\PAYEPersonalRelief\" />
     <Folder Include="Areas\Payroll\Views\PAYESetup\" />
+    <Folder Include="Areas\Payroll\Views\PAYETaxBands\" />
     <Folder Include="Areas\Payroll\Views\PayrollClosure\" />
     <Folder Include="Areas\Payroll\Views\PayrollEntries\" />
     <Folder Include="Areas\Payroll\Views\SalaryCycle\" />

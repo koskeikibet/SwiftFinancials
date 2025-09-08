@@ -232,7 +232,9 @@
     <Compile Include="Controllers\HousingLevyContributionsController.cs" />
     <Compile Include="Controllers\MasterController.cs" />
     <Compile Include="Controllers\NSSFContributionsController.cs" />
+    <Compile Include="Controllers\PAYEPersonalReliefController.cs" />
     <Compile Include="Controllers\PAYESetupController.cs" />
+    <Compile Include="Controllers\PAYETaxBandsController.cs" />
     <Compile Include="Controllers\PayrollClosureController.cs" />
     <Compile Include="Controllers\PayrollEntriesController.cs" />
     <Compile Include="Controllers\SalaryCycleController.cs" />
@@ -260,7 +262,9 @@
     <Compile Include="Models\EmployeeProfile.cs" />
     <Compile Include="Models\HousingLevyContribution.cs" />
     <Compile Include="Models\NSSFContribution.cs" />
+    <Compile Include="Models\PAYEPersonalRelief.cs" />
     <Compile Include="Models\PAYESetup.cs" />
+    <Compile Include="Models\PAYETaxBand.cs" />
     <Compile Include="Models\PayrollClosure.cs" />
     <Compile Include="Models\PayrollEntry.cs" />
     <Compile Include="Models\SalaryCycle.cs" />
@@ -277,7 +281,9 @@
     <Compile Include="Services\HousingLevyContributionService.cs" />
     <Compile Include="Services\IWebConfigurationService.cs" />
     <Compile Include="Services\NSSFContributionService.cs" />
+    <Compile Include="Services\PAYEPersonalReliefService.cs" />
     <Compile Include="Services\PAYESetupService.cs" />
+    <Compile Include="Services\PAYETaxBandService.cs" />
     <Compile Include="Services\PayrollClosureService.cs" />
     <Compile Include="Services\PayrollEntryService.cs" />
     <Compile Include="Services\SalaryCycleService.cs" />

@@ -10,93 +10,73 @@ namespace SwiftFinancials.Web.Areas.Payroll.controllers
     {
         private readonly EmployeeProfileService _service = new EmployeeProfileService();
 
-        // Standard response wrapper
         private IHttpActionResult ApiResponse(bool success, string message, object data = null)
         {
-            return Ok(new
-            {
-                success,
-                message,
-                data
-            });
+            return Ok(new { success, message, data });
         }
 
-        // GET api/employee-profiles
         [HttpGet, Route("")]
         public IHttpActionResult GetAll()
         {
             try
             {
-                var profiles = _service.GetAll();
-                return ApiResponse(true, "Employee profiles retrieved successfully", profiles);
+                var employees = _service.GetAll();
+                return ApiResponse(true, "Employee profiles retrieved successfully", employees);
             }
             catch (Exception ex)
             {
                 return Content(System.Net.HttpStatusCode.InternalServerError,
-                    new { success = false, message = ex.Message });
+                               new { success = false, message = ex.Message });
             }
         }
 
-        // GET api/employee-profiles/{id}
-        [HttpGet, Route("{id:int}")]
-        public IHttpActionResult Get(int id)
+        [HttpGet, Route("{employeeNumber:int}")]
+        public IHttpActionResult Get(int employeeNumber)
         {
             try
             {
-                var profile = _service.GetById(id);
-                if (profile == null)
+                var employee = _service.GetById(employeeNumber);
+                if (employee == null)
                     return Content(System.Net.HttpStatusCode.NotFound,
-                        new { success = false, message = "Employee profile not found" });
+                                   new { success = false, message = "Employee not found" });
 
-                return ApiResponse(true, "Employee profile retrieved successfully", profile);
+                return ApiResponse(true, "Employee profile retrieved successfully", employee);
             }
             catch (Exception ex)
             {
                 return Content(System.Net.HttpStatusCode.InternalServerError,
-                    new { success = false, message = ex.Message });
+                               new { success = false, message = ex.Message });
             }
         }
 
-        // POST api/employee-profiles
         [HttpPost, Route("")]
         public IHttpActionResult Create([FromBody] EmployeeProfile profile)
         {
             try
             {
                 if (profile == null)
-                {
                     return Content(System.Net.HttpStatusCode.BadRequest,
-                        new { success = false, message = "Invalid profile data" });
-                }
-
-                if (string.IsNullOrEmpty(profile.Name) ||
-                    string.IsNullOrEmpty(profile.Branch) ||
-                    string.IsNullOrEmpty(profile.Designation))
-                {
-                    return Content(System.Net.HttpStatusCode.BadRequest,
-                        new { success = false, message = "Name, Branch, and Designation are required." });
-                }
+                                   new { success = false, message = "Invalid employee data" });
 
                 _service.Add(profile);
                 return Content(System.Net.HttpStatusCode.Created,
-                    new { success = true, message = "Employee profile created successfully", data = profile });
+                               new { success = true, message = "Employee profile created successfully", data = profile });
             }
             catch (Exception ex)
             {
                 return Content(System.Net.HttpStatusCode.InternalServerError,
-                    new { success = false, message = ex.Message });
+                               new { success = false, message = ex.Message });
             }
         }
 
-        // PUT api/employee-profiles/{id}
-        [HttpPut, Route("{id:int}")]
-        public IHttpActionResult Update(int id, [FromBody] EmployeeProfile profile)
+        [HttpPut, Route("{employeeNumber:int}")]
+        public IHttpActionResult Update(int employeeNumber, [FromBody] EmployeeProfile profile)
         {
             try
             {
-                if (profile == null || profile.EmployeeNumber != id)
+                if (profile == null || profile.EmployeeNumber != employeeNumber)
                     return Content(System.Net.HttpStatusCode.BadRequest,
-                        new { success = false, message = "Invalid profile data" });
+                                   new { success = false, message = "Invalid employee data" });
 
                 _service.Update(profile);
                 return ApiResponse(true, "Employee profile updated successfully", profile);
@@ -104,28 +84,22 @@ namespace SwiftFinancials.Web.Areas.Payroll.controllers
             catch (Exception ex)
             {
                 return Content(System.Net.HttpStatusCode.InternalServerError,
-                    new { success = false, message = ex.Message });
+                               new { success = false, message = ex.Message });
             }
         }
 
-        // DELETE api/employee-profiles/{id}
-        [HttpDelete, Route("{id:int}")]
-        public IHttpActionResult Delete(int id)
+        [HttpDelete, Route("{employeeNumber:int}")]
+        public IHttpActionResult Delete(int employeeNumber)
         {
             try
             {
-                var existing = _service.GetById(id);
-                if (existing == null)
-                    return Content(System.Net.HttpStatusCode.NotFound,
-                        new { success = false, message = "Employee profile not found" });
-
-                _service.Delete(id);
+                _service.Delete(employeeNumber);
                 return ApiResponse(true, "Employee profile deleted successfully");
             }
             catch (Exception ex)
             {
                 return Content(System.Net.HttpStatusCode.InternalServerError,
-                    new { success = false, message = ex.Message });
+                               new { success = false, message = ex.Message });
             }
         }
     }

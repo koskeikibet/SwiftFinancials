@@ -207,6 +207,38 @@ namespace TestApis.Controllers
             });
         }
 
+        //[HttpPost]
+        //[Route("Edit{id}")]
+        //public async Task<IHttpActionResult> EditChartOfAccount([FromBody] ChartOfAccountDTO chartOfAccountDTO)
+        //{
+
+        //    try
+        //    {
+        //        var serviceHeader = master.GetServiceHeader();
+
+        //        var result = await master._channelService.UpdateChartOfAccountAsync(chartOfAccountDTO, serviceHeader);
+
+        //        if (result)
+        //        return Json(new ApiResponse<object>
+        //        {
+        //            Success = true,
+        //            Message = "account updated successfully",
+        //            Data = result
+        //        });
+        //    }
+
+        //    catch (Exception ex) {
+
+        //        return Json(new ApiResponse<object>
+        //        {
+        //            Success = false,
+        //            Message = ex.Message
+        //        });
+
+        //    }
+
+        //}
+
         [HttpPost]
         [Route("AddBankLinkages")]
         public async Task<IHttpActionResult> AddBankLinkages([FromBody] BankLinkageDTO bankLinkageDTO)
