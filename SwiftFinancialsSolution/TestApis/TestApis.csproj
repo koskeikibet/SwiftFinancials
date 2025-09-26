@@ -222,6 +222,16 @@
     <Compile Include="Configuration\DashboardAppSettingsElement.cs" />
     <Compile Include="Controllers\AccountDetailsController.cs" />
     <Compile Include="Controllers\AnnualTaxReportsController.cs" />
+    <Compile Include="Controllers\BoardCategoryController.cs" />
+    <Compile Include="Controllers\BoardDeductionController.cs" />
+    <Compile Include="Controllers\BoardEarningController.cs" />
+    <Compile Include="Controllers\BoardEmployeeController.cs" />
+    <Compile Include="Controllers\BoardP9Controller.cs" />
+    <Compile Include="Controllers\BoardPAYESetupController.cs" />
+    <Compile Include="Controllers\BoardPayrollController.cs" />
+    <Compile Include="Controllers\BoardPayslipController.cs" />
+    <Compile Include="Controllers\BoardProjectController.cs" />
+    <Compile Include="Controllers\BoardProjectSummaryController.cs" />
     <Compile Include="Controllers\EmployeeBanksController.cs" />
     <Compile Include="Controllers\EmployeeBranchesController.cs" />
     <Compile Include="Controllers\EmployeeDeductionsController.cs" />
@@ -253,6 +263,15 @@
     <Compile Include="Models\AccountDetails.cs" />
     <Compile Include="Models\AnnualTaxReport.cs" />
     <Compile Include="Models\ApiResponse.cs" />
+    <Compile Include="Models\BoardCategory.cs" />
+    <Compile Include="Models\BoardDeduction.cs" />
+    <Compile Include="Models\BoardEarning.cs" />
+    <Compile Include="Models\BoardEmployee.cs" />
+    <Compile Include="Models\BoardP9.cs" />
+    <Compile Include="Models\BoardPAYESetup.cs" />
+    <Compile Include="Models\BoardPayslip.cs" />
+    <Compile Include="Models\BoardProject.cs" />
+    <Compile Include="Models\BoardProjectSummary.cs" />
     <Compile Include="Models\CustomerJournalDTO.cs" />
     <Compile Include="Models\EmployeeBank.cs" />
     <Compile Include="Models\EmployeeBranch.cs" />
@@ -267,11 +286,23 @@
     <Compile Include="Models\PAYETaxBand.cs" />
     <Compile Include="Models\PayrollClosure.cs" />
     <Compile Include="Models\PayrollEntry.cs" />
+    <Compile Include="Models\PayrollRecord.cs" />
     <Compile Include="Models\SalaryCycle.cs" />
     <Compile Include="Models\SHAContributions.cs" />
+    <Compile Include="Payroll\Models.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\AccountDetailsService.cs" />
     <Compile Include="Services\AnnualTaxReportService.cs" />
+    <Compile Include="Services\BoardCategoryService.cs" />
+    <Compile Include="Services\BoardDeductionService.cs" />
+    <Compile Include="Services\BoardEarningService.cs" />
+    <Compile Include="Services\BoardEmployeeService.cs" />
+    <Compile Include="Services\BoardP9Service.cs" />
+    <Compile Include="Services\BoardPAYESetupService.cs" />
+    <Compile Include="Services\BoardPayrollService.cs" />
+    <Compile Include="Services\BoardPayslipService.cs" />
+    <Compile Include="Services\BoardProjectService.cs" />
+    <Compile Include="Services\BoardProjectSummaryService.cs" />
     <Compile Include="Services\EmployeeBankService.cs" />
     <Compile Include="Services\EmployeeBranchService.cs" />
     <Compile Include="Services\EmployeeDeductionService.cs" />
@@ -279,6 +310,7 @@
     <Compile Include="Services\EmployeeInsuranceCompanyService.cs" />
     <Compile Include="Services\EmployeeProfileService.cs" />
     <Compile Include="Services\HousingLevyContributionService.cs" />
+    <Compile Include="Services\IConfiguration.cs" />
     <Compile Include="Services\IWebConfigurationService.cs" />
     <Compile Include="Services\NSSFContributionService.cs" />
     <Compile Include="Services\PAYEPersonalReliefService.cs" />
@@ -343,6 +375,8 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="SwiftFinancials\Web\Areas\" />
+    <Folder Include="Views\BoardP9\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff2" />

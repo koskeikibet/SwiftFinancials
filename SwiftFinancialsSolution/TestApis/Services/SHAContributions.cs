@@ -20,7 +20,7 @@ namespace TestApis.Services
             var contributions = new List<SHAContributions>();
             using (var con = new SqlConnection(_connectionString))
             {
-                string sql = "SELECT Id, ContributionRate, ContributionAmount FROM SHAContributions ORDER BY Id";
+                string sql = "SELECT Id, ContributionRate, ContributionAmount FROM SHAContributions ORDER BY Id DESC";
                 SqlCommand cmd = new SqlCommand(sql, con);
                 con.Open();
                 SqlDataReader reader = cmd.ExecuteReader();

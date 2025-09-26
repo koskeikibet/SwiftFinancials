@@ -12,7 +12,7 @@ namespace SwiftFinancials.Web.Areas.Payroll.services
 
         public SHAContributionService()
         {
-            _connectionString = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
+            _connectionString = ConfigurationManager.ConnectionStrings["swiftFin_Dev"].ConnectionString;
         }
 
         public List<SHAContributions> GetAll()

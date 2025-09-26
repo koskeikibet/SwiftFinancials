@@ -23,7 +23,7 @@ namespace SwiftFinancials.Web.Areas.Payroll.services
 
             using (var conn = new SqlConnection(_connectionString))
             {
-                var query = "SELECT Id, Type, LowerLimit, UpperLimit, BandAmount, Rate, ReliefAmount FROM PAYESetup";
+                var query = "SELECT Id , Type, LowerLimit, UpperLimit, BandAmount, Rate, ReliefAmount FROM PAYESetup" ;
                 using (var cmd = new SqlCommand(query, conn))
                 {
                     conn.Open();

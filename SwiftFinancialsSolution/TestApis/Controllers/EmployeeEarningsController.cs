@@ -1,11 +1,14 @@
 ﻿using SwiftFinancials.Web.Areas.Payroll.models;
 using System;
 using System.Web.Http;
+using System.Web.Http.Cors;
 using TestApis.Models;
 using TestApis.Services;
 
 namespace TestApis.Controllers
 {
+    [EnableCors(origins: "*", headers: "*", methods: "*")]
+    [AllowAnonymous]
     [RoutePrefix("api/employee-earnings")]
     public class EmployeeEarningsController : ApiController
     {

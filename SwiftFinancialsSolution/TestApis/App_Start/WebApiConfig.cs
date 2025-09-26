@@ -11,7 +11,6 @@ namespace TestApis
         public static void Register(HttpConfiguration config)
         {
             // Web API configuration and services
-            // Enable CORS for all origins, headers, annd methods
             var cors = new EnableCorsAttribute("*", "*", "*");
             config.EnableCors(cors);
             // Web API routes
