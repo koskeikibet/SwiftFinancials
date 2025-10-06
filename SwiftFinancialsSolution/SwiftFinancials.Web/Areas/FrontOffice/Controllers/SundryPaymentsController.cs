@@ -35,13 +35,21 @@ namespace SwiftFinancials.Web.Areas.FrontOffice.Controllers
 
         PostingPeriodDTO _currentPostingPeriod;
 
+#pragma warning disable CS0169 // The field 'SundryPaymentsController._connectionString' is never used
         private readonly string _connectionString;
+#pragma warning restore CS0169 // The field 'SundryPaymentsController._connectionString' is never used
 
 
 
+#pragma warning disable CS0169 // The field 'SundryPaymentsController.PreviousTellerBalance' is never used
         decimal PreviousTellerBalance;
+#pragma warning restore CS0169 // The field 'SundryPaymentsController.PreviousTellerBalance' is never used
+#pragma warning disable CS0169 // The field 'SundryPaymentsController.NewTellerBalance' is never used
         decimal NewTellerBalance;
+#pragma warning restore CS0169 // The field 'SundryPaymentsController.NewTellerBalance' is never used
+#pragma warning disable CS0169 // The field 'SundryPaymentsController.TellerStatements' is never used
         private PageCollectionInfo<GeneralLedgerTransaction> TellerStatements;
+#pragma warning restore CS0169 // The field 'SundryPaymentsController.TellerStatements' is never used
 
 
 
@@ -332,7 +340,9 @@ namespace SwiftFinancials.Web.Areas.FrontOffice.Controllers
 
 
 
+#pragma warning disable CS0162 // Unreachable code detected
                         break;
+#pragma warning restore CS0162 // Unreachable code detected
 
                     case GeneralTransactionType.CashPaymentAccountClosure:
 
@@ -356,7 +366,9 @@ namespace SwiftFinancials.Web.Areas.FrontOffice.Controllers
                             return Json(new { success = false, message = "Operation Failed" });
                         }
 
+#pragma warning disable CS0162 // Unreachable code detected
                         break;
+#pragma warning restore CS0162 // Unreachable code detected
 
 
                     case GeneralTransactionType.CashPickup:
@@ -383,7 +395,9 @@ namespace SwiftFinancials.Web.Areas.FrontOffice.Controllers
 
 
 
+#pragma warning disable CS0162 // Unreachable code detected
                         break;
+#pragma warning restore CS0162 // Unreachable code detected
                         
                     case GeneralTransactionType.CashReceipt:
 
@@ -410,7 +424,9 @@ namespace SwiftFinancials.Web.Areas.FrontOffice.Controllers
                         }
 
 
+#pragma warning disable CS0162 // Unreachable code detected
                         break;
+#pragma warning restore CS0162 // Unreachable code detected
 
                     case GeneralTransactionType.ChequeReceipt:
 
@@ -438,7 +454,9 @@ namespace SwiftFinancials.Web.Areas.FrontOffice.Controllers
                         }
 
 
+#pragma warning disable CS0162 // Unreachable code detected
                         break;
+#pragma warning restore CS0162 // Unreachable code detected
 
                 }
 

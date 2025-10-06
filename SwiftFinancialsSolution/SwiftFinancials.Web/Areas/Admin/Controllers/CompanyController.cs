@@ -24,7 +24,9 @@ namespace SwiftFinancials.Web.Areas.Admin.Controllers
     {
 
         private readonly string _connectionString;
+#pragma warning disable CS0169 // The field 'CompanyController.uploadedPassportPhoto' is never used
         private HttpPostedFileBase uploadedPassportPhoto;
+#pragma warning restore CS0169 // The field 'CompanyController.uploadedPassportPhoto' is never used
 
         public CompanyController()
         {

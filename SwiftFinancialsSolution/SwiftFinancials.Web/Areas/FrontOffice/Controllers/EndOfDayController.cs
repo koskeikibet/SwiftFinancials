@@ -107,7 +107,9 @@ namespace SwiftFinancials.Web.Areas.FrontOffice.Controllers
 
         private bool IsBusy { get; set; } // Property to indicate if an operation is in progress
 
+#pragma warning disable CS0169 // The field 'EndOfDayController.receiptContent' is never used
         private string receiptContent;
+#pragma warning restore CS0169 // The field 'EndOfDayController.receiptContent' is never used
         // GET: FrontOffice/EndOfDay
         public async Task<ActionResult> Index()
         {
@@ -195,7 +197,9 @@ namespace SwiftFinancials.Web.Areas.FrontOffice.Controllers
 
                     IsBusy = true;
 
+#pragma warning disable CS0219 // The variable 'proceedEndOfDayTransaction' is assigned but its value is never used
                     var proceedEndOfDayTransaction = default(bool);
+#pragma warning restore CS0219 // The variable 'proceedEndOfDayTransaction' is assigned but its value is never used
                     //var proceedPrintReceipt = default(bool);
 
                     model.TransactionCode = (int)SystemTransactionCode.TellerEndOfDay;

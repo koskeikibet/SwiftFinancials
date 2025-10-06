@@ -38,7 +38,9 @@ namespace SwiftFinancials.Web.Areas.Accounts.Controllers
 
             TiersDTOs = TempData["TiersDTOs"] as ObservableCollection<GraduatedScaleDTO>;
 
+#pragma warning disable CS0219 // The variable 'sumPercentages' is assigned but its value is never used
             double sumPercentages = 0;
+#pragma warning restore CS0219 // The variable 'sumPercentages' is assigned but its value is never used
 
 
             if (TiersDTOs == null)
@@ -118,7 +120,9 @@ namespace SwiftFinancials.Web.Areas.Accounts.Controllers
 
 
         [HttpPost]
+#pragma warning disable CS1998 // This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread.
         public async Task<ActionResult> Create(CommissionDTO commissionDTO)
+#pragma warning restore CS1998 // This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread.
         {
             commissionDTO.ValidateAll();
 

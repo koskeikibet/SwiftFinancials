@@ -20,8 +20,12 @@ using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
 using System.Data;
+#pragma warning disable CS0105 // The using directive for 'System.Linq' appeared previously in this namespace
 using System.Linq;
+#pragma warning restore CS0105 // The using directive for 'System.Linq' appeared previously in this namespace
+#pragma warning disable CS0105 // The using directive for 'System.Data.SqlClient' appeared previously in this namespace
 using System.Data.SqlClient;
+#pragma warning restore CS0105 // The using directive for 'System.Data.SqlClient' appeared previously in this namespace
 using System.Text.RegularExpressions;
 using Newtonsoft.Json;
 using System.Net.Http;
@@ -33,7 +37,9 @@ namespace SwiftFinancials.Web.Areas.Registry.Controllers
     public class AccountAlertsController : MasterController
     {
         private readonly string _connectionString;
+#pragma warning disable CS0169 // The field 'AccountAlertsController.uploadedPassportPhoto' is never used
         private HttpPostedFileBase uploadedPassportPhoto;
+#pragma warning restore CS0169 // The field 'AccountAlertsController.uploadedPassportPhoto' is never used
 
         public AccountAlertsController()
         {
@@ -348,7 +354,9 @@ namespace SwiftFinancials.Web.Areas.Registry.Controllers
 
 
 
+#pragma warning disable CS1998 // This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread.
         public async Task<JsonResult> add(CustomerBindingModel customerBindingModel)
+#pragma warning restore CS1998 // This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread.
         {
             PartnershipMemberDTO partnershipMemberDTO = new PartnershipMemberDTO();
             ObservableCollection<PartnershipMemberDTO> partnerships = ViewBag.partnershipMemberDTO ?? new ObservableCollection<PartnershipMemberDTO>();

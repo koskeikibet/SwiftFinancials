@@ -31,7 +31,9 @@ namespace SwiftFinancials.Web.Areas.Registry.Controllers
     public class CustomerController : MasterController
     {
         private readonly string _connectionString;
+#pragma warning disable CS0169 // The field 'CustomerController.uploadedPassportPhoto' is never used
         private HttpPostedFileBase uploadedPassportPhoto;
+#pragma warning restore CS0169 // The field 'CustomerController.uploadedPassportPhoto' is never used
 
         public CustomerController()
         {
@@ -405,7 +407,9 @@ namespace SwiftFinancials.Web.Areas.Registry.Controllers
 
 
 
+#pragma warning disable CS1998 // This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread.
         public async Task<JsonResult> add(CustomerBindingModel customerBindingModel)
+#pragma warning restore CS1998 // This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread.
         {
             PartnershipMemberDTO partnershipMemberDTO = new PartnershipMemberDTO();
             ObservableCollection<PartnershipMemberDTO> partnerships = ViewBag.partnershipMemberDTO ?? new ObservableCollection<PartnershipMemberDTO>();

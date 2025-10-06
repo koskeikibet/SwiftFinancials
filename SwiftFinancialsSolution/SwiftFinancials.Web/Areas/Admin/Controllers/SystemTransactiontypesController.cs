@@ -210,7 +210,9 @@ namespace SwiftFinancials.Web.Areas.Admin.Controllers
                 // Return the list as an ObservableCollection
                 return new ObservableCollection<SystemPermissionTypeInRoleDTO>(rolesList);
             }
+#pragma warning disable CS0168 // The variable 'ex' is declared but never used
             catch (Exception ex)
+#pragma warning restore CS0168 // The variable 'ex' is declared but never used
             {
                 // Handle parsing errors
                 // Log exception if necessary
@@ -238,7 +240,9 @@ namespace SwiftFinancials.Web.Areas.Admin.Controllers
                 // Return as an ObservableCollection
                 return new ObservableCollection<BranchDTO>(branches);
             }
+#pragma warning disable CS0168 // The variable 'ex' is declared but never used
             catch (Exception ex)
+#pragma warning restore CS0168 // The variable 'ex' is declared but never used
             {
                 // Log or handle the parsing errors
                 return new ObservableCollection<BranchDTO>();

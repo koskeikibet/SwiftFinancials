@@ -83,14 +83,18 @@ namespace SwiftFinancials.Web.Areas.Loaning.Controllers
                     }
                 }
             }
+#pragma warning disable CS0168 // The variable 'ex' is declared but never used
             catch (SqlException ex)
+#pragma warning restore CS0168 // The variable 'ex' is declared but never used
             {
                 // Log the exception or handle it as needed
                 // Example: log error (assuming you have a logging framework)
                 // _logger.LogError(ex, "An error occurred while retrieving loan cases.");
                 throw; // Rethrow the exception if you want it to propagate
             }
+#pragma warning disable CS0168 // The variable 'ex' is declared but never used
             catch (Exception ex)
+#pragma warning restore CS0168 // The variable 'ex' is declared but never used
             {
                 // Handle other potential exceptions
                 // Example: log error
@@ -98,7 +102,9 @@ namespace SwiftFinancials.Web.Areas.Loaning.Controllers
                 throw; // Rethrow the exception if you want it to propagate
             }
 
+#pragma warning disable CS0162 // Unreachable code detected
             return loanCases;
+#pragma warning restore CS0162 // Unreachable code detected
         }
 
 

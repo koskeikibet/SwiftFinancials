@@ -55,7 +55,9 @@ namespace SwiftFinancials.Web.Areas.Accounts.Controllers
 
             return View(debitBatchDTO);
         }
+#pragma warning disable CS1998 // This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread.
         public async Task<ActionResult> AlternateChannels(AlternateChannelTypeCommissionDTO systemTransactionTypeInCommissionDTO)
+#pragma warning restore CS1998 // This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread.
         {
             ViewBag.QueuePrioritySelectList = GetAlternateChannelKnownChargeTypeSelectList(string.Empty);
             ViewBag.AlternateChannelType = GetAlternateChannelTypeSelectList(string.Empty);
@@ -96,7 +98,9 @@ namespace SwiftFinancials.Web.Areas.Accounts.Controllers
             {
                 levyDTO.AlternateChannelType = (int)Session["ChargeBenefactor"];
             }
+#pragma warning disable CS0219 // The variable 'totalValue' is assigned but its value is never used
             int alternateChannelType = levyDTO.AlternateChannelType, alternateChannelTypeKnownChargeType = levyDTO.KnownChargeType, chargeBenefactor=levyDTO.ChargeBenefactor; decimal totalValue = 0;
+#pragma warning restore CS0219 // The variable 'totalValue' is assigned but its value is never used
             levyDTO.ValidateAll();
             if (!levyDTO.HasErrors)
             {

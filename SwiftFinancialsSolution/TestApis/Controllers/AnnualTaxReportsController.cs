@@ -1,71 +1,45 @@
-﻿using SwiftFinancials.Web.Areas.Payroll.models;
-using System;
-using System.Web.Http;
-using System.Web.Http.Cors;
+﻿using System.Web.Http;
 using TestApis.Models;
 using TestApis.Services;
 
 namespace TestApis.Controllers
 {
-    [EnableCors(origins: "*", headers: "*", methods: "*")]
-    [AllowAnonymous]
     [RoutePrefix("api/annual-tax-reports")]
-    public class AnnualTaxReportsController : ApiController
+    public class AnnualTaxReportController : ApiController
     {
         private readonly AnnualTaxReportService _service = new AnnualTaxReportService();
 
-        private IHttpActionResult ApiResponse(bool success, string message, object data = null)
-        {
-            return Ok(new { success, message, data });
-        }
-
+        // GET with filters
         [HttpGet, Route("")]
-        public IHttpActionResult GetAll()
+        public IHttpActionResult Get(int? employeeId = null, string employeeName = null, string krapin = null, int? taxYear = null)
         {
-            try
-            {
-                var reports = _service.GetAll();
-                return ApiResponse(true, "Annual tax reports retrieved successfully", reports);
-            }
-            catch (Exception ex)
-            {
-                return Content(System.Net.HttpStatusCode.InternalServerError, new { success = false, message = ex.Message });
-            }
+            var data = _service.GetAnnualTaxReports(employeeId, employeeName, krapin, taxYear);
+            return Ok(new { success = true, message = "Annual tax reports retrieved", data });
         }
 
-        [HttpGet, Route("{employeeId:int}/{taxYear:int}")]
-        public IHttpActionResult GetByEmployeeYear(int employeeId, int taxYear)
-        {
-            try
-            {
-                var report = _service.GetByEmployeeYear(employeeId, taxYear);
-                if (report == null)
-                    return Content(System.Net.HttpStatusCode.NotFound, new { success = false, message = "Report not found" });
-
-                return ApiResponse(true, "Annual tax report retrieved successfully", report);
-            }
-            catch (Exception ex)
-            {
-                return Content(System.Net.HttpStatusCode.InternalServerError, new { success = false, message = ex.Message });
-            }
-        }
-
+        // POST
         [HttpPost, Route("")]
-        public IHttpActionResult Create([FromBody] AnnualTaxReport report)
+        public IHttpActionResult Post([FromBody] AnnualTaxReport report)
         {
-            try
-            {
-                if (report == null)
-                    return Content(System.Net.HttpStatusCode.BadRequest, new { success = false, message = "Invalid report data" });
+            var success = _service.CreateAnnualTaxReport(report);
+            return Ok(new { success, message = success ? "Created successfully" : "Failed to create" });
+        }
 
-                _service.Add(report);
-                return Content(System.Net.HttpStatusCode.Created,
-                    new { success = true, message = "Annual tax report created successfully", data = report });
-            }
-            catch (Exception ex)
-            {
-                return Content(System.Net.HttpStatusCode.InternalServerError, new { success = false, message = ex.Message });
-            }
+        // PUT
+        [HttpPut, Route("{id}")]
+        public IHttpActionResult Put(int id, [FromBody] AnnualTaxReport report)
+        {
+            report.Id = id;
+            var success = _service.UpdateAnnualTaxReport(report);
+            return Ok(new { success, message = success ? "Updated successfully" : "Failed to update" });
+        }
+
+        // DELETE
+        [HttpDelete, Route("{id}")]
+        public IHttpActionResult Delete(int id)
+        {
+            var success = _service.DeleteAnnualTaxReport(id);
+            return Ok(new { success, message = success ? "Deleted successfully" : "Failed to delete" });
         }
     }
 }

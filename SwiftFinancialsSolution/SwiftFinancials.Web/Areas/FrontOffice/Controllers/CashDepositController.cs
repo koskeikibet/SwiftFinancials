@@ -54,10 +54,18 @@ namespace SwiftFinancials.Web.Areas.FrontOffice.Controllers
 
 
 
+#pragma warning disable CS0169 // The field 'CashDepositController.receiptContent' is never used
         private string receiptContent;
+#pragma warning restore CS0169 // The field 'CashDepositController.receiptContent' is never used
+#pragma warning disable CS0169 // The field 'CashDepositController.PreviousTellerBalance' is never used
         decimal PreviousTellerBalance;
+#pragma warning restore CS0169 // The field 'CashDepositController.PreviousTellerBalance' is never used
+#pragma warning disable CS0169 // The field 'CashDepositController.NewTellerBalance' is never used
         decimal NewTellerBalance;
+#pragma warning restore CS0169 // The field 'CashDepositController.NewTellerBalance' is never used
+#pragma warning disable CS0169 // The field 'CashDepositController.TellerStatements' is never used
         private PageCollectionInfo<GeneralLedgerTransaction> TellerStatements;
+#pragma warning restore CS0169 // The field 'CashDepositController.TellerStatements' is never used
 
 
 

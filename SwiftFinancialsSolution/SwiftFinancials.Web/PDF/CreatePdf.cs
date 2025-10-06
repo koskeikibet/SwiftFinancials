@@ -150,16 +150,24 @@ namespace SwiftFinancials.Web.PDF
 
             }
             // Catching iTextSharp.text.DocumentException if any
+#pragma warning disable CS0168 // The variable 'de' is declared but never used
             catch (DocumentException de)
+#pragma warning restore CS0168 // The variable 'de' is declared but never used
             {
             }
             // Catching System.IO.IOException if any
+#pragma warning disable CS0168 // The variable 'ioe' is declared but never used
             catch (IOException ioe)
+#pragma warning restore CS0168 // The variable 'ioe' is declared but never used
             {
             }
+#pragma warning disable CS0168 // The variable 'ex' is declared but never used
             catch (Exception ex)
+#pragma warning restore CS0168 // The variable 'ex' is declared but never used
             {
+#pragma warning disable CS0219 // The variable 'exe' is assigned but its value is never used
                 string exe = "";
+#pragma warning restore CS0219 // The variable 'exe' is assigned but its value is never used
             }
             return false;
         }

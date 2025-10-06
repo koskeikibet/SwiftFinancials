@@ -1,5 +1,4 @@
-﻿using SwiftFinancials.Web.Areas.Payroll.models;
-using System;
+﻿using System;
 using System.Web.Http;
 using System.Web.Http.Cors;
 using TestApis.Models;

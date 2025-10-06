@@ -245,7 +245,9 @@ namespace SwiftFinancials.Web.Areas.FrontOffice.Controllers
                     }
                 }, JsonRequestBehavior.AllowGet);
             }
+#pragma warning disable CS0168 // The variable 'ex' is declared but never used
             catch (Exception ex)
+#pragma warning restore CS0168 // The variable 'ex' is declared but never used
             {
                 return Json(new { success = false, message = "An error occurred while fetching the customer account details." }, JsonRequestBehavior.AllowGet);
             }

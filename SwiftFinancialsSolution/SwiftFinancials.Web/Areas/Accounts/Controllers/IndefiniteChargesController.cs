@@ -58,7 +58,9 @@ namespace SwiftFinancials.Web.Areas.Accounts.Controllers
             return View(debitBatchDTO);
         }
 
+#pragma warning disable CS1998 // This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread.
         public async Task<ActionResult> IndefiniteCharges(DynamicChargeDTO systemTransactionTypeInCommissionDTO)
+#pragma warning restore CS1998 // This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread.
         {
             Session["Description"] = systemTransactionTypeInCommissionDTO.Description;
             Session["RecoveryMode"] = systemTransactionTypeInCommissionDTO.RecoveryMode;

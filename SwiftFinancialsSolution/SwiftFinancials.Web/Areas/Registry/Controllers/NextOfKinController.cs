@@ -17,7 +17,9 @@ namespace SwiftFinancials.Web.Areas.Registry.Controllers
 {
     public class NextOfKinController : MasterController
     {
+#pragma warning disable CS0108 // 'NextOfKinController._channelService' hides inherited member 'MasterController._channelService'. Use the new keyword if hiding was intended.
         private readonly IChannelService _channelService;
+#pragma warning restore CS0108 // 'NextOfKinController._channelService' hides inherited member 'MasterController._channelService'. Use the new keyword if hiding was intended.
 
         public NextOfKinController(IChannelService channelService)
         {

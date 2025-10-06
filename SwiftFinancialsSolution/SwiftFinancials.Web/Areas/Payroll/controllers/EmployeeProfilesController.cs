@@ -15,12 +15,18 @@ namespace SwiftFinancials.Web.Areas.Payroll.controllers
             return Ok(new { success, message, data });
         }
 
+        // Flexible GET endpoint using query parameters
+        // Example: /api/employee-profiles?employeeNumbers=101,102&branch=HQ&designation=Manager
         [HttpGet, Route("")]
-        public IHttpActionResult GetAll()
+        public IHttpActionResult Get(
+            [FromUri] string employeeNumbers = null,
+            [FromUri] string branch = null,
+            [FromUri] string designation = null,
+            [FromUri] string jobGroup = null)
         {
             try
             {
-                var employees = _service.GetAll();
+                var employees = _service.GetProfiles(employeeNumbers, branch, designation, jobGroup);
                 return ApiResponse(true, "Employee profiles retrieved successfully", employees);
             }
             catch (Exception ex)
@@ -31,7 +37,7 @@ namespace SwiftFinancials.Web.Areas.Payroll.controllers
         }
 
         [HttpGet, Route("{employeeNumber:int}")]
-        public IHttpActionResult Get(int employeeNumber)
+        public IHttpActionResult GetById(int employeeNumber)
         {
             try
             {

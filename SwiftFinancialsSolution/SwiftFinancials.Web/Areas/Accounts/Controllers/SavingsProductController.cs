@@ -111,7 +111,15 @@ namespace SwiftFinancials.Web.Areas.Accounts.Controllers
 
             var rPriority = savingsProductDTO.Priority;
 
+#pragma warning disable CS0219 // The variable 'savings' is assigned but its value is never used
+#pragma warning disable CS0219 // The variable 'investments' is assigned but its value is never used
+#pragma warning disable CS0219 // The variable 'directDebits' is assigned but its value is never used
+#pragma warning disable CS0219 // The variable 'loans' is assigned but its value is never used
             string savings = "Savings", loans = "Loans", investments = "Investments", directDebits = "Direct Debits";
+#pragma warning restore CS0219 // The variable 'loans' is assigned but its value is never used
+#pragma warning restore CS0219 // The variable 'directDebits' is assigned but its value is never used
+#pragma warning restore CS0219 // The variable 'investments' is assigned but its value is never used
+#pragma warning restore CS0219 // The variable 'savings' is assigned but its value is never used
 
             var mapping = new Dictionary<string, int>
             {
